@@ -16,6 +16,9 @@ dependencies = [
     "lightgbm>=4.5",
     "holidays>=0.60",
     "fastapi>=0.115",
+    # shortcut: FastAPI 0.165's telemetry breaks on opentelemetry-api 1.46 (get_logger changed,
+    # December 2026); drop this cap once a FastAPI release supports it.
+    "opentelemetry-api<1.46",
     "uvicorn>=0.32",
 ]
 
