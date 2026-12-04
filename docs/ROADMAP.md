@@ -48,6 +48,10 @@ Plan: free hosting with GitHub Actions and GitHub Pages instead of a paid cloud 
       real 60-day gap; GitHub's documentation does not define "activity".
 - [x] Keep the live forecast history outside the Actions cache: merged into CSV on the `data`
       branch after every run, restored when the cache is empty (`history.py`).
+- [x] Turkey's live history: the first full EPİAŞ download failed on 3 November 2026 and the
+      cache check (any prices at all) never retried it, so Turkey trained on October 2026 onward
+      and its median equalled LEAR in 98% of hours (two of its three members became the same
+      model). Found on 5 December from the live forecasts; the check is now per market and source.
 - [ ] Check whether the earlier slots get forecasts out before the auctions close (slots from
       03:17 UTC did not on 6 and 7 November 2026; on 8 November the run started at 06:11 UTC), and
       whether the gate skips a later slot.

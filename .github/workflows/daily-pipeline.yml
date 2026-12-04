@@ -95,20 +95,23 @@ jobs:
           key: data-${{ github.run_id }}
           restore-keys: data-
 
-      - name: Ingest the full history if there is none
+      # Checked per market and source: until 5 December 2026 one check on data/raw/prices kept
+      # Turkey on the few months the pipeline fetches itself, after its first full EPİAŞ
+      # download had failed, because Germany's history was there.
+      - name: Ingest the full history where it is missing
         id: ingest
         run: |
           echo "PF_END_MONTH=$(date -u +%Y-%m)" >> "$GITHUB_ENV"
           export PF_END_MONTH="$(date -u +%Y-%m)"
-          if [ -d data/raw/prices ]; then
-            echo "Data restored from the cache; the pipeline fetches the recent months itself."
-            exit 0
+          if [ ! -d data/raw/prices ]; then echo "fresh=true" >> "$GITHUB_OUTPUT"; fi
+          first="year=${PF_START_MONTH%-*}/month=${PF_START_MONTH#*-}/data.parquet"
+          missing() { [ ! -f "data/raw/$1/market=$2/$first" ] && echo "Ingesting $1 for $2"; }
+          if missing prices de_lu; then python -m price_forecast.ingestion.energy_charts; fi
+          if missing weather de_lu; then python -m price_forecast.ingestion.weather --market de_lu; fi
+          if missing weather tr; then python -m price_forecast.ingestion.weather --market tr; fi
+          if missing prices tr; then
+            python -m price_forecast.ingestion.epias || echo "::warning::EPİAŞ ingestion failed (secrets missing?)"
           fi
-          echo "fresh=true" >> "$GITHUB_OUTPUT"
-          python -m price_forecast.ingestion.energy_charts
-          python -m price_forecast.ingestion.weather --market de_lu
-          python -m price_forecast.ingestion.weather --market tr
-          python -m price_forecast.ingestion.epias || echo "::warning::EPİAŞ ingestion failed (secrets missing?)"
 
       - name: Restore the forecast history after an empty cache
         if: steps.ingest.outputs.fresh == 'true'
