@@ -46,6 +46,7 @@ de_lu,2026-12-04,ok,2026-12-04 01:12:48.347663,2026-12-04 01:18:53.492174,"seaso
 de_lu,2026-12-05,ok,2026-12-05 07:58:34.074099,2026-12-05 07:59:14.113872,"seasonal_naive,lear_bounded,median_bounded",,72,
 de_lu,2026-12-06,ok,2026-12-06 07:43:33.405309,2026-12-06 07:43:39.738821,"seasonal_naive,lear_bounded,median_bounded",,72,
 de_lu,2026-12-07,ok,2026-12-07 08:26:01.599997,2026-12-07 08:26:07.845086,"seasonal_naive,lear_bounded,median_bounded",,72,
+de_lu,2026-12-08,ok,2026-12-08 10:59:56.900105,2026-12-08 11:00:10.375652,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-10-21,ok,2026-11-08 12:07:23.599846,2026-11-08 12:07:27.557636,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-10-22,ok,2026-11-03 12:55:11.760757,2026-11-03 12:55:12.133888,"seasonal_naive,lear_bounded",,48,
 tr,2026-10-23,ok,2026-11-05 11:49:57.433464,2026-11-05 11:50:18.763597,"seasonal_naive,lear_bounded,median_bounded",,72,
@@ -93,3 +94,4 @@ tr,2026-12-04,ok,2026-12-04 01:18:53.514211,2026-12-04 01:21:31.153875,"seasonal
 tr,2026-12-05,ok,2026-12-05 07:59:14.167359,2026-12-05 07:59:18.97978,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-06,ok,2026-12-06 07:43:39.763931,2026-12-06 07:43:45.339676,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-07,ok,2026-12-07 08:26:07.870695,2026-12-07 08:26:12.647988,"seasonal_naive,lear_bounded,median_bounded",,72,
+tr,2026-12-08,ok,2026-12-08 11:00:10.398461,2026-12-08 11:00:25.376858,"seasonal_naive,lear_bounded,median_bounded",,72,
