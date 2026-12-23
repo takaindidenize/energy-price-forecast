@@ -227,8 +227,10 @@ Three lessons from going live:
 - **Schedules are not punctual.** GitHub started the first scheduled run 8 hours late, after the
   next day's prices were out, so the dashboard had no forecast still waiting for its result. Five
   morning slots did not solve it: on 6 and 7 November 2026 the job still started around 10:20–11:00
-  UTC, after Turkey's auction closed. The slots now start at 00:17 UTC, which is untested, and the
-  dashboard states each day whether the forecast was ready before the auction closed. A check on
+  UTC, after Turkey's auction closed. Six slots from 00:17 UTC did not either: over the next 33 days
+  GitHub started about one of them a day, on 26 days before Turkey's auction closed. The job can
+  therefore also be started by an outside scheduler, and the dashboard states each day whether the
+  forecast was ready before the auction closed. A check on
   real data confirmed a late run gets the same forecast with or without the published prices.
 - **Regulated limits change.** EPDK raised the Turkish cap from 3,400 to 4,500 TRY on 4 April
   2026, so a forecaster built on 2025 data clipped every higher price. The monitor now warns when

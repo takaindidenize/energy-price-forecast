@@ -22,8 +22,14 @@
 # schedule is best effort: with five slots from 03:17 UTC, the runs of 6 and 7 November 2026 started
 # only at about 11:00 and 10:20 UTC, after Turkey's auction closed. So it is now scheduled six times
 # from 00:17 UTC, off the busy top of the hour, and the `gate` job ends a run at once when today's
-# forecast already succeeded. A failed run is tried again by the next slot. Whether the earlier
-# slots help is not known yet, because GitHub does not show which slot a late run came from.
+# forecast already succeeded. The earlier slots did not help: from 8 November to 10 December 2026
+# GitHub started about one of the six a day, on 26 of 33 days before Turkey's auction closed. So an
+# outside scheduler can start the job on time through the API, several times a morning so that a
+# failed run is tried again:
+#   POST /repos/OWNER/REPO/actions/workflows/daily-pipeline.yml/dispatches
+#   {"ref": "main", "inputs": {"skip_if_done": "true"}}
+# with a fine-grained token limited to this repository and "Actions: write". The slots below stay
+# as the fallback.
 # All inputs exist by 00:17 UTC: the issue day's prices came out the afternoon before. An early run
 # may see an older weather forecast than the 11:00 issue time of the backtests.
 # Forecasts are stored with the configured issue time (11:00 local), not the moment the job ran;
@@ -45,6 +51,11 @@ on:
         description: "Run for this many issue days ending at D (refills the dashboard history)"
         required: false
         default: "1"
+      skip_if_done:
+        description: "Do nothing if today's forecast already succeeded (for an outside scheduler)"
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: "17 0-5 * * *"
 
@@ -53,12 +64,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Only the first successful run of the day forecasts. Started by hand, it always runs.
+  # Only the first successful run of the day forecasts. Started by hand, it always runs, unless
+  # skip_if_done is set.
   gate:
     runs-on: ubuntu-latest
     outputs:
       day: ${{ steps.day.outputs.day }}
-      run: ${{ github.event_name == 'workflow_dispatch' || steps.done.outputs.cache-hit != 'true' }}
+      run: ${{ (github.event_name == 'workflow_dispatch' && !inputs.skip_if_done) || steps.done.outputs.cache-hit != 'true' }}
     steps:
       - id: day
         run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"

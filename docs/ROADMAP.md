@@ -52,9 +52,12 @@ Plan: free hosting with GitHub Actions and GitHub Pages instead of a paid cloud 
       cache check (any prices at all) never retried it, so Turkey trained on October 2026 onward
       and its median equalled LEAR in 98% of hours (two of its three members became the same
       model). Found on 5 December from the live forecasts; the check is now per market and source.
-- [ ] Check whether the earlier slots get forecasts out before the auctions close (slots from
-      03:17 UTC did not on 6 and 7 November 2026; on 8 November the run started at 06:11 UTC), and
-      whether the gate skips a later slot.
+- [x] Check whether the earlier slots get forecasts out before the auctions close: not reliably.
+      From 8 November to 10 December 2026 GitHub started about one of the six slots a day, on 26 of
+      33 days before Turkey's auction closed. The gate does skip a later run (12 and 20 December).
+- [ ] Start the job from an outside scheduler (`skip_if_done` input) and check that it is on time
+      and that a failed run is tried again the same morning, as on 21 December 2026 it was not
+      (EPİAŞ's login server timed out and Turkey has no forecast for the 22nd).
 - [x] What the forecast is worth: a battery scheduled from each forecast (`analysis/battery.py`).
       The median narrowly fails the rule, on Germany 2026 against the 28-day profile (t = 1.98).
 - [ ] Compare the median and bounded LEAR on live forecasts once a few months have accumulated, in
