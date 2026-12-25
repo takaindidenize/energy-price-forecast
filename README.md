@@ -278,6 +278,7 @@ its first download short.
 ## Data sources
 
 - Day-ahead prices for DE-LU: [Energy-Charts](https://energy-charts.info) (Fraunhofer ISE), data
-  from Bundesnetzagentur | SMARD.de, CC BY 4.0.
+  from Bundesnetzagentur | SMARD.de, CC BY 4.0. When Energy-Charts is down, the same prices come
+  directly from [SMARD.de](https://www.smard.de).
 - Turkish market clearing prices: [EPİAŞ Transparency Platform](https://seffaflik.epias.com.tr).
 - Weather: [Open-Meteo](https://open-meteo.com) historical forecast API.

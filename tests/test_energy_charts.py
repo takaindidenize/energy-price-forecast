@@ -188,8 +188,9 @@ def test_retry_then_success(sleeps):
 @respx.mock
 def test_retries_give_up_after_max_attempts(data_dir):
     route = respx.get(URL).respond(502)
+    respx.get(url__startswith=config.SMARD_URL).respond(503)  # the backup is down too
 
-    with pytest.raises(httpx.HTTPStatusError):
+    with pytest.raises(httpx.HTTPStatusError, match="502"):
         energy_charts.ingest_month("2023-03")
 
     assert route.call_count == energy_charts.MAX_ATTEMPTS

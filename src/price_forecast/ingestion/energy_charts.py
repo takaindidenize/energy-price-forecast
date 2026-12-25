@@ -6,6 +6,9 @@
 from delivery day 2025-10-01 (local), i.e. from 2025-09-30T22:00 UTC. Partitions are UTC months,
 so the 2025-09 partition already ends with eight 15-minute rows.
 
+When the API stays unavailable after all retries, the month is taken from SMARD.de instead
+(`smard.py`), and its rows have `source = "smard"`.
+
 This module also holds the small HTTP and partition-writing helpers that `weather.py` reuses.
 
     python -m price_forecast.ingestion.energy_charts --start 2023-01 --end 2025-12
@@ -233,7 +236,7 @@ def _log_gaps(df: pd.DataFrame, bzn: str, month: str) -> None:
         )
 
 
-def to_frame(payload: dict[str, Any], bzn: str, month: str) -> pd.DataFrame:
+def to_frame(payload: dict[str, Any], bzn: str, month: str, source: str = SOURCE) -> pd.DataFrame:
     """Energy-Charts payload -> raw prices contract rows for the UTC month (without `loaded_at`)."""
     start, end = month_bounds_utc(month)
     seconds = payload.get("unix_seconds") or []
@@ -293,21 +296,46 @@ def to_frame(payload: dict[str, Any], bzn: str, month: str) -> pd.DataFrame:
             "price": price,
             "price_eur": price,
             "currency": "EUR",
-            "source": SOURCE,
+            "source": source,
         }
     )
 
 
+def _fetch_from_backup(
+    client: httpx.Client, market: str, start: datetime, end: datetime, cause: httpx.HTTPError
+) -> tuple[dict[str, Any], str]:
+    """(payload, source) from SMARD after Energy-Charts failed with `cause`."""
+    # Imported here because smard.py uses this module's HTTP helpers.
+    from price_forecast.ingestion import smard
+
+    log.warning("Energy-Charts is unavailable (%s), using SMARD instead", cause)
+    try:
+        return smard.fetch_prices(client, market, start, end), smard.SOURCE
+    except httpx.HTTPError as exc:
+        log.error("SMARD failed too: %s", exc)
+        raise cause from exc
+
+
 def ingest_month(month: str, market: str = "de_lu") -> Path | None:
-    """Fetch one UTC month of day-ahead prices and write its partition. None if no data."""
+    """Fetch one UTC month of day-ahead prices and write its partition. None if no data.
+
+    Falls back to SMARD when Energy-Charts is unavailable. A request Energy-Charts rejects (4xx)
+    is a bug on our side and still raises.
+    """
     bzn = bidding_zone(market)
     start, end = month_bounds_utc(month)
     with new_client() as client:
-        payload = fetch_prices(client, bzn, start, end)
+        source = SOURCE
+        try:
+            payload = fetch_prices(client, bzn, start, end)
+        except httpx.HTTPError as exc:
+            if not _is_retryable(exc):
+                raise
+            payload, source = _fetch_from_backup(client, market, start, end, exc)
     if payload.get("deprecated"):
         log.warning("Energy-Charts marks the /price response as deprecated")
 
-    df = to_frame(payload, bzn, month)
+    df = to_frame(payload, bzn, month, source)
     if df.empty:
         log.warning("%s %s: no prices, nothing written", bzn, month)
         return None
@@ -317,10 +345,11 @@ def ingest_month(month: str, market: str = "de_lu") -> Path | None:
     path = write_partition(table, config.month_partition_path(config.PRICES_RAW_DIR, market, month))
     counts = df["resolution_minutes"].value_counts().sort_index().to_dict()
     log.info(
-        "%s %s: wrote %d rows (by resolution in minutes: %s) to %s",
+        "%s %s: wrote %d rows from %s (by resolution in minutes: %s) to %s",
         bzn,
         month,
         len(df),
+        source,
         counts,
         path,
     )
