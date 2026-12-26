@@ -66,6 +66,8 @@ de_lu,2026-12-24,failed,2026-12-24 08:31:11.965204,2026-12-24 08:31:49.03009,,,0
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
 de_lu,2026-12-25,failed,2026-12-25 08:31:08.583193,2026-12-25 08:31:45.129618,,,0,"HTTPStatusError: Server error '503 Service Unavailable' for url 'https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-01T00%3A00%2B00%3A00&end=2026-12-31T23%3A59%2B00%3A00'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+de_lu,2026-12-26,failed,2026-12-26 05:31:12.589054,2026-12-26 05:31:47.781539,,,0,"HTTPStatusError: Server error '503 Service Unavailable' for url 'https://api.energy-charts.info/price?bzn=DE-LU&start=2026-12-01T00%3A00%2B00%3A00&end=2026-12-31T23%3A59%2B00%3A00'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
 tr,2026-10-21,ok,2026-11-08 12:07:23.599846,2026-11-08 12:07:27.557636,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-10-22,ok,2026-11-03 12:55:11.760757,2026-11-03 12:55:12.133888,"seasonal_naive,lear_bounded",,48,
 tr,2026-10-23,ok,2026-11-05 11:49:57.433464,2026-11-05 11:50:18.763597,"seasonal_naive,lear_bounded,median_bounded",,72,
@@ -131,3 +133,4 @@ tr,2026-12-22,ok,2026-12-22 06:49:45.912799,2026-12-22 06:50:24.275298,"seasonal
 tr,2026-12-23,ok,2026-12-23 06:10:47.934076,2026-12-23 06:11:09.568567,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-24,ok,2026-12-24 08:31:49.118748,2026-12-24 08:32:01.51402,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-25,ok,2026-12-25 08:31:45.188104,2026-12-25 08:31:51.599373,"seasonal_naive,lear_bounded,median_bounded",,72,
+tr,2026-12-26,ok,2026-12-26 05:31:47.847717,2026-12-26 05:31:55.560738,"seasonal_naive,lear_bounded,median_bounded",,72,
