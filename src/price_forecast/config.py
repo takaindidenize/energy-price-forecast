@@ -20,6 +20,7 @@ START_MONTH = os.environ.get("PF_START_MONTH", "2023-01")
 END_MONTH = os.environ.get("PF_END_MONTH", "2025-12")
 
 ENERGY_CHARTS_URL = "https://api.energy-charts.info/price"
+SMARD_URL = "https://www.smard.de/app/chart_data"
 EPIAS_TICKET_URL = "https://giris.epias.com.tr/cas/v1/tickets"
 EPIAS_BASE_URL = "https://seffaflik.epias.com.tr/electricity-service"
 OPEN_METEO_HISTORICAL_FORECAST_URL = "https://historical-forecast-api.open-meteo.com/v1/forecast"

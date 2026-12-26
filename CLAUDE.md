@@ -15,7 +15,7 @@ Several sessions work on this repo in parallel, each on its own branch. Stay ins
 
 | Area | Files |
 |---|---|
-| European prices + weather ingestion | `src/price_forecast/ingestion/energy_charts.py`, `src/price_forecast/ingestion/weather.py`, `tests/test_energy_charts.py`, `tests/test_weather.py` |
+| European prices + weather ingestion | `src/price_forecast/ingestion/energy_charts.py`, `src/price_forecast/ingestion/smard.py`, `src/price_forecast/ingestion/weather.py`, `tests/test_energy_charts.py`, `tests/test_smard.py`, `tests/test_weather.py` |
 | Turkish prices ingestion (EPİAŞ) | `src/price_forecast/ingestion/epias.py`, `tests/test_epias.py` |
 | Features, models, backtesting | `src/price_forecast/features.py`, `src/price_forecast/metrics.py`, `src/price_forecast/backtest.py`, `src/price_forecast/models/*.py` except `base.py`, `scripts/make_fixture_data.py`, `tests/test_features.py`, `tests/test_models.py`, `tests/test_backtest.py` |
 | Pipeline, serving, monitoring, CI | `src/price_forecast/pipeline.py`, `src/price_forecast/store.py`, `src/price_forecast/api.py`, `src/price_forecast/monitor.py`, `Dockerfile`, `.github/**`, `tests/test_pipeline.py`, `tests/test_api.py`, `tests/test_monitor.py` |
@@ -53,7 +53,7 @@ at the source's own resolution:
 | `price` | DOUBLE | per MWh in the market's own currency (`config.MARKETS[code].currency`) |
 | `price_eur` | DOUBLE | per MWh in EUR. Germany: equals `price`. Turkey: EPİAŞ's own EUR price; null if missing |
 | `currency` | VARCHAR | `EUR` or `TRY` |
-| `source` | VARCHAR | `energy_charts` or `epias` |
+| `source` | VARCHAR | `energy_charts`, `smard` (backup when Energy-Charts is down) or `epias` |
 | `loaded_at` | TIMESTAMP | UTC |
 
 `data/raw/weather/market=<code>/year=YYYY/month=MM/data.parquet`, hourly, one row per weather point
