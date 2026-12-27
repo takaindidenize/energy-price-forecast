@@ -65,7 +65,7 @@ de_lu,2026-12-23,ok,2026-12-23 06:10:31.926009,2026-12-23 06:10:47.907171,"seaso
 de_lu,2026-12-24,ok,2026-12-26 20:28:32.605169,2026-12-26 20:36:35.488158,"seasonal_naive,lear_bounded,median_bounded",,72,
 de_lu,2026-12-25,ok,2026-12-26 20:36:40.332938,2026-12-26 20:36:42.478765,"seasonal_naive,lear_bounded,median_bounded",,72,
 de_lu,2026-12-26,ok,2026-12-26 20:36:44.108416,2026-12-26 20:36:46.318196,"seasonal_naive,lear_bounded,median_bounded",,72,
-de_lu,2026-12-27,ok,2026-12-27 05:31:16.039921,2026-12-27 05:32:38.738947,"seasonal_naive,lear_bounded,median_bounded",,72,
+de_lu,2026-12-27,ok,2026-12-27 05:54:49.85691,2026-12-27 05:55:32.929837,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-10-21,ok,2026-11-08 12:07:23.599846,2026-11-08 12:07:27.557636,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-10-22,ok,2026-11-03 12:55:11.760757,2026-11-03 12:55:12.133888,"seasonal_naive,lear_bounded",,48,
 tr,2026-10-23,ok,2026-11-05 11:49:57.433464,2026-11-05 11:50:18.763597,"seasonal_naive,lear_bounded,median_bounded",,72,
@@ -132,4 +132,4 @@ tr,2026-12-23,ok,2026-12-23 06:10:47.934076,2026-12-23 06:11:09.568567,"seasonal
 tr,2026-12-24,ok,2026-12-26 20:36:35.514339,2026-12-26 20:36:40.306951,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-25,ok,2026-12-26 20:36:42.505069,2026-12-26 20:36:44.082307,"seasonal_naive,lear_bounded,median_bounded",,72,
 tr,2026-12-26,ok,2026-12-26 20:36:46.344564,2026-12-26 20:36:47.928004,"seasonal_naive,lear_bounded,median_bounded",,72,
-tr,2026-12-27,failed,2026-12-27 05:32:38.761854,2026-12-27 05:34:10.051821,,,0,EpiasError: EPİAŞ request to https://giris.epias.com.tr/cas/v1/tickets still failed after 6 attempts (last: ConnectTimeout)
+tr,2026-12-27,ok,2026-12-27 05:55:32.961318,2026-12-27 05:55:54.415375,"seasonal_naive,lear_bounded,median_bounded",,72,
